@@ -142,6 +142,31 @@ void vyhladajPodlaImatrikulacnehoCisla() {
     }
 }
 
+// Funkcia pre zadaní "4" - výpis celého zoznamu
+void vypisCelyZoznam() {
+    if (zaciatok == nullptr) {
+        cout << "Zoznam je prázdny." << endl;
+        return;
+    }
+    
+    PrvokZoznamu* aktualny = zaciatok;
+    int poradie = 1;
+    
+    cout << "=== Celý zoznam študentov ===" << endl;
+    
+    // Prechádzame celým zoznamom a vypisujeme každý prvok
+    while (aktualny != nullptr) {
+        cout << poradie << ". Študent:" << endl;
+        cout << "   Meno: " << aktualny->obsah.meno << endl;
+        cout << "   Priezvisko: " << aktualny->obsah.priezvisko << endl;
+        cout << "   Imatrikulačné číslo: " << aktualny->obsah.imatrikulacneCislo << endl;
+        cout << endl;
+        
+        aktualny = aktualny->dalsi;
+        poradie++;
+    }
+}
+
 int main() {
     string volba;
     
@@ -163,6 +188,8 @@ int main() {
             vyhladajPodlaPriezviska();
         } else if (volba == "3") {
             vyhladajPodlaImatrikulacnehoCisla();
+        } else if (volba == "4") {
+            vypisCelyZoznam();
         } else if (volba == "0") {
             break;
         } else {
