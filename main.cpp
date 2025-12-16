@@ -167,6 +167,41 @@ void vypisCelyZoznam() {
     }
 }
 
+// Funkcia pre zadaní "5" - odstránenie študenta
+void odstranStudenta() {
+    string imatrikulacneCislo;
+    
+    cout << "Zadajte imatrikulačné číslo: ";
+    cin >> imatrikulacneCislo;
+    
+    // Vyhľadáme prvok s daným imatrikulačným číslom
+    PrvokZoznamu* odstranovany = najdiPodlaImatrikulacnehoCisla(imatrikulacneCislo);
+    
+    if (odstranovany == nullptr) {
+        cout << "Prvok s imatrikulačným číslom '" << imatrikulacneCislo << "' sa nenašiel." << endl;
+        return;
+    }
+    
+    // Upravíme ukazovatele - predchádzajúci prvok bude ukazovať na nasledujúci (preskočíme odstraňovaný prvok)
+    if (odstranovany->predchadzajuci != nullptr) {
+        // Ak má predchádzajúci prvok, upravíme jeho dalsi ukazovateľ
+        odstranovany->predchadzajuci->dalsi = odstranovany->dalsi;
+    } else {
+        // Ak je to prvý prvok, aktualizujeme zaciatok
+        zaciatok = odstranovany->dalsi;
+    }
+    
+    if (odstranovany->dalsi != nullptr) {
+        // Ak má nasledujúci prvok, upravíme jeho predchadzajuci ukazovateľ
+        odstranovany->dalsi->predchadzajuci = odstranovany->predchadzajuci;
+    }
+    
+    // Uvoľníme pamäť
+    delete odstranovany;
+    
+    cout << "Študent s imatrikulačným číslom '" << imatrikulacneCislo << "' bol odstránený." << endl;
+}
+
 int main() {
     string volba;
     
@@ -190,10 +225,12 @@ int main() {
             vyhladajPodlaImatrikulacnehoCisla();
         } else if (volba == "4") {
             vypisCelyZoznam();
+        } else if (volba == "5") {
+            odstranStudenta();
         } else if (volba == "0") {
             break;
         } else {
-            cout << "Táto funkcia ešte nie je implementovaná." << endl;
+            cout << "Neplatná voľba. Skúste znova." << endl;
         }
     }
     
