@@ -234,6 +234,14 @@ int main() {
         }
     }
     
+    // Uvoľníme pamäť pred ukončením programu
+    PrvokZoznamu* aktualny = zaciatok;
+    while (aktualny != nullptr) {
+        PrvokZoznamu* dalsi = aktualny->dalsi;
+        delete aktualny;
+        aktualny = dalsi;
+    }
+    
     return 0;
 }
 
