@@ -1,0 +1,119 @@
+/*
+ * Meno: [Va
+ * Priezvisko: [Vaše priezvisko]
+ * 
+ * Program pre správu zreťazeného zoznamu študentov
+ */
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// Trieda Student obsahujúca atribúty meno, priezvisko a imatrikulačné číslo
+class Student {
+public:
+    string meno;
+    string priezvisko;
+    string imatrikulacneCislo;
+    
+    // Konštruktor
+    Student(string m = "", string p = "", string ic = "") 
+        : meno(m), priezvisko(p), imatrikulacneCislo(ic) {}
+};
+
+// Prvok zreťazeného zoznamu
+class PrvokZoznamu {
+public:
+    Student obsah;              // Atribút obsah typu Student
+    PrvokZoznamu* predchadzajuci;  // Ukazovateľ na predchádzajúci prvok
+    PrvokZoznamu* dalsi;        // Ukazovateľ na nasledujúci prvok
+    
+    // Konštruktor
+    PrvokZoznamu(Student s) 
+        : obsah(s), predchadzajuci(nullptr), dalsi(nullptr) {}
+};
+
+// Globálna premenná pre začiatok zoznamu
+PrvokZoznamu* zaciatok = nullptr;
+
+// Funkcia na vyhľadanie študenta podľa imatrikulačného čísla
+PrvokZoznamu* najdiPodlaImatrikulacnehoCisla(string ic) {
+    PrvokZoznamu* aktualny = zaciatok;
+    while (aktualny != nullptr) {
+        if (aktualny->obsah.imatrikulacneCislo == ic) {
+            return aktualny;
+        }
+        aktualny = aktualny->dalsi;
+    }
+    return nullptr;
+}
+
+// Funkcia pre zadaní "1" - pridanie alebo aktualizácia študenta
+void pridajAleboAktualizujStudenta() {
+    string imatrikulacneCislo, meno, priezvisko;
+    
+    cout << "Zadajte imatrikulačné číslo: ";
+    cin >> imatrikulacneCislo;
+    
+    cout << "Zadajte meno: ";
+    cin >> meno;
+    
+    cout << "Zadajte priezvisko: ";
+    cin >> priezvisko;
+    
+    // Vyhľadanie, či už existuje študent s týmto imatrikulačným číslom
+    PrvokZoznamu* existujuci = najdiPodlaImatrikulacnehoCisla(imatrikulacneCislo);
+    
+    if (existujuci != nullptr) {
+        // Ak študent už existuje, nahradíme jeho meno a priezvisko
+        existujuci->obsah.meno = meno;
+        existujuci->obsah.priezvisko = priezvisko;
+        cout << "Študent bol aktualizovaný." << endl;
+    } else {
+        // Vytvoríme nový objekt Student
+        Student novyStudent(meno, priezvisko, imatrikulacneCislo);
+        
+        // Vytvoríme nový prvok zoznamu
+        PrvokZoznamu* novyPrvok = new PrvokZoznamu(novyStudent);
+        
+        // Pridáme prvok na začiatok zoznamu
+        if (zaciatok == nullptr) {
+            zaciatok = novyPrvok;
+        } else {
+            novyPrvok->dalsi = zaciatok;
+            zaciatok->predchadzajuci = novyPrvok;
+            zaciatok = novyPrvok;
+        }
+        
+        cout << "Študent bol pridaný." << endl;
+    }
+}
+
+int main() {
+    string volba;
+    
+    cout << "=== Program pre správu zreťazeného zoznamu študentov ===" << endl;
+    cout << "1 - Pridať/aktualizovať študenta" << endl;
+    cout << "2 - Vyhľadať podľa priezviska" << endl;
+    cout << "3 - Vyhľadať podľa imatrikulačného čísla" << endl;
+    cout << "4 - Vypísať celý zoznam" << endl;
+    cout << "5 - Odstrániť študenta" << endl;
+    cout << "0 - Ukončiť program" << endl;
+    
+    while (true) {
+        cout << "\nZadajte voľbu: ";
+        cin >> volba;
+        
+        if (volba == "1") {
+            pridajAleboAktualizujStudenta();
+        } else if (volba == "0") {
+            break;
+        } else {
+            cout << "Táto funkcia ešte nie je implementovaná." << endl;
+        }
+    }
+    
+    return 0;
+}
+
