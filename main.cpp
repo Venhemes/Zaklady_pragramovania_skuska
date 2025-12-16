@@ -1,6 +1,7 @@
 /*
- * Meno: [Va
- * Priezvisko: [Vaše priezvisko]
+ * Meno: Viktoria
+ * Priezvisko: Pupcsik
+ 
  * 
  * Program pre správu zreťazeného zoznamu študentov
  */
@@ -90,6 +91,35 @@ void pridajAleboAktualizujStudenta() {
     }
 }
 
+// Funkcia pre zadaní "2" - vyhľadanie podľa priezviska
+void vyhladajPodlaPriezviska() {
+    string priezvisko;
+    
+    cout << "Zadajte priezvisko: ";
+    cin >> priezvisko;
+    
+    PrvokZoznamu* aktualny = zaciatok;
+    bool nasiel = false;
+    
+    // Prechádzame celým zoznamom a hľadáme zhody
+    while (aktualny != nullptr) {
+        if (aktualny->obsah.priezvisko == priezvisko) {
+            // Vypíšeme obsah nájdeného prvku
+            cout << "Nájdený študent:" << endl;
+            cout << "  Meno: " << aktualny->obsah.meno << endl;
+            cout << "  Priezvisko: " << aktualny->obsah.priezvisko << endl;
+            cout << "  Imatrikulačné číslo: " << aktualny->obsah.imatrikulacneCislo << endl;
+            nasiel = true;
+        }
+        aktualny = aktualny->dalsi;
+    }
+    
+    // Ak sme nenašli žiadny prvok, vypíšeme správu
+    if (!nasiel) {
+        cout << "Prvok s priezviskom '" << priezvisko << "' sa nenašiel." << endl;
+    }
+}
+
 int main() {
     string volba;
     
@@ -107,6 +137,8 @@ int main() {
         
         if (volba == "1") {
             pridajAleboAktualizujStudenta();
+        } else if (volba == "2") {
+            vyhladajPodlaPriezviska();
         } else if (volba == "0") {
             break;
         } else {
