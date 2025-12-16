@@ -120,6 +120,28 @@ void vyhladajPodlaPriezviska() {
     }
 }
 
+// Funkcia pre zadaní "3" - vyhľadanie podľa imatrikulačného čísla
+void vyhladajPodlaImatrikulacnehoCisla() {
+    string imatrikulacneCislo;
+    
+    cout << "Zadajte imatrikulačné číslo: ";
+    cin >> imatrikulacneCislo;
+    
+    // Vyhľadáme prvok s daným imatrikulačným číslom
+    PrvokZoznamu* najdeny = najdiPodlaImatrikulacnehoCisla(imatrikulacneCislo);
+    
+    if (najdeny != nullptr) {
+        // Vypíšeme obsah nájdeného prvku
+        cout << "Nájdený študent:" << endl;
+        cout << "  Meno: " << najdeny->obsah.meno << endl;
+        cout << "  Priezvisko: " << najdeny->obsah.priezvisko << endl;
+        cout << "  Imatrikulačné číslo: " << najdeny->obsah.imatrikulacneCislo << endl;
+    } else {
+        // Ak sme nenašli prvok, vypíšeme správu
+        cout << "Prvok s imatrikulačným číslom '" << imatrikulacneCislo << "' sa nenašiel." << endl;
+    }
+}
+
 int main() {
     string volba;
     
@@ -139,6 +161,8 @@ int main() {
             pridajAleboAktualizujStudenta();
         } else if (volba == "2") {
             vyhladajPodlaPriezviska();
+        } else if (volba == "3") {
+            vyhladajPodlaImatrikulacnehoCisla();
         } else if (volba == "0") {
             break;
         } else {
